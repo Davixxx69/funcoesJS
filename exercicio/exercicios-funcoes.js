@@ -26,11 +26,26 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 1 abaixo:
+function calcularAreaTerreno (largura, comprimento) {
+   const soma = largura * comprimento;
+   return soma;
+}
 
+const areaTotal = calcularAreaTerreno(10, 25);
+console.log(areaTotal);
 
+function ehNumeroPar(numero) {
+  return numero % 2 === 0;
+}
+const numeroteste = ehNumeroPar(15);
+console.log(numeroteste);
 
-
-
+function gerarBoasVindas(nome) {
+   let aluno = nome;
+   return "Olá," + aluno +"! Bem-vindo(a) ao SENAI.";
+}
+const mensagem = gerarBoasVindas("Davi");
+console.log(mensagem);
 /* ==========================================================================
    BLOCO 2: PARÂMETROS, ARGUMENTOS & VALORES PADRÃO (DEFAULT PARAMETERS)
    ==========================================================================
@@ -54,11 +69,29 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 2 abaixo:
+function calcularTotalComFrete(precoProduto, frete = 15.00) {
+  return precoProduto + frete;
+}
+const totalFretePadrao = calcularTotalComFrete(100.00);
+console.log(`Total com frete padrão: R$ ${totalFretePadrao.toFixed(2)}`);
+
+const totalFreteCustomizado = calcularTotalComFrete(100.00, 25.00);
+console.log(`Total com frete customizado: R$ ${totalFreteCustomizado.toFixed(2)}`);
 
 
+function formatarMoeda(valor, simbolo = "R$") {
+  return `${simbolo} ${valor}`;
+}
 
+console.log(formatarMoeda(670.50));        
+console.log(formatarMoeda(99.67, "USD")); 
 
-
+function calcularMediaTrimestre(nota1, nota2, nota3 = 0.0) {
+   const soma = (nota1 + nota2 + nota3)/3
+   return soma;
+}
+console.log(calcularMediaTrimestre(22.0, 13.4))
+console.log(calcularMediaTrimestre(22.0, 13.2, 24.0))
 /* ==========================================================================
    BLOCO 3: EXPRESSÕES DE FUNÇÃO & FUNÇÕES ANÔNIMAS
    ==========================================================================
@@ -76,7 +109,18 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+const aplicarDesconto = function(valorOriginal, porcentagemDesconto) {
+  const valorDesconto = valorOriginal * (porcentagemDesconto / 100);
+  return valorOriginal - valorDesconto;
+}
 
+console.log(aplicarDesconto(200, 15));
+
+const validarTamanhoSenha = function(senha) {
+  return senha.length >= 8;
+}
+console.log(validarTamanhoSenha("12345"));          
+console.log(validarTamanhoSenha("senhaSegura2026")); 
 
 
 
@@ -101,5 +145,15 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 4 abaixo:
+const calcularDobro = numero => numero * 2;
 
+console.log(calcularDobro(15));
+console.log(calcularDobro(48));
 
+const minutosParaSegundos = minutos => minutos * 60;
+
+console.log(minutosParaSegundos(5)); 
+
+const saudacaoExpress = nome => 'Olá, ${nome}! Seja bem-vindo.';
+
+console.log(saudacaoExpress("Davi"));
